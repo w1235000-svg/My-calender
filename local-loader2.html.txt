@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <title>本地日曆啟動器 loader</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body{
+      font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+      margin:0; padding:1.5rem;
+      background:#f9fafb; color:#111827;
+    }
+    .card{
+      max-width:600px; margin:0 auto;
+      background:#fff; border-radius:12px;
+      padding:1.5rem; box-shadow:0 10px 30px rgba(15,23,42,.08);
+      border:1px solid #e5e7eb;
+    }
+    h1{font-size:1.3rem; margin:0 0 .75rem;}
+    p{margin:.35rem 0; line-height:1.6;}
+    .hint{font-size:.9rem; color:#6b7280;}
+    input[type=file]{margin-top:.75rem;}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>本地啟動器：載入你的「簡易日曆筆記」HTML</h1>
+    <p class="hint">請點選「選擇檔案」，挑選你的「記帳日曆-v10-iPad版-v3.html」即可啟動。</p>
+    <input id="fileInput" type="file" accept=".html,text/html">
+  </div>
+
+  <script>
+    (function(){
+      var input = document.getElementById('fileInput');
+      if (!window.FileReader){
+        alert('此瀏覽器不支援 FileReader。');
+        return;
+      }
+      input.addEventListener('change', function(evt){
+        var file = evt.target.files && evt.target.files[0];
+        if (!file){ return; }
+        var reader = new FileReader();
+        reader.onload = function(e){
+          var html = e.target.result || '';
+          document.open();
+          document.write(html);
+          document.close();
+        };
+        reader.readAsText(file, 'utf-8');
+      });
+    })();
+  </script>
+</body>
+</html>
